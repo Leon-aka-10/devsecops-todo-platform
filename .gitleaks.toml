@@ -1,0 +1,25 @@
+# Gitleaks configuration
+# Extends default ruleset with project-specific patterns
+title = "devsecops-todo-platform gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "jwt-secret"
+description = "JWT signing secret"
+regex = '''(?i)(jwt[_\-\s]?secret|jwt[_\-\s]?key)\s*[=:]\s*['\"]?([a-zA-Z0-9+/]{20,})['\"]?'''
+severity = "CRITICAL"
+
+[[rules]]
+id = "redis-password"
+description = "Redis password in config"
+regex = '''(?i)(redis[_\-\s]?password|requirepass)\s*[=:]\s*['\"]?([^\s'"]{8,})['\"]?'''
+severity = "HIGH"
+
+[allowlist]
+description = "Allowlist for known false positives"
+files = [
+  ".env",
+  "README.md",
+]

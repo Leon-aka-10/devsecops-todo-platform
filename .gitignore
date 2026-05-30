@@ -1,0 +1,25 @@
+# Secrets — never commit these
+.env.local
+.env
+.env.*
+!.env.example
+
+# Terraform state — contains sensitive resource info
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# Local tooling
+.pre-commit-cache/
+__pycache__/
+*.pyc
+node_modules/
+target/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
